@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f6c1cc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Arial", sans-serif;
+    }
+
+    .card {
+      background: #ffe6ee;
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .bear {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 10px 25px;
+      font-size: 16px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #333;
+      left: 20%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="bear">🐻❤️</div>
+    <h2>Deepanshi, will you be my valentine?</h2>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const card = document.querySelector(".card");
+      const maxX = card.clientWidth - noBtn.clientWidth;
+      const maxY = card.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    function yesClicked() {
+      document.querySelector(".card").innerHTML = `
+        <div style="font-size:60px;">🥰💖</div>
+        <h2>Yay! You made my day ❤️</h2>
+      `;
+    }
+  </script>
+
+</body>
+</html>
